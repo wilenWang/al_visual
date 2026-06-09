@@ -8,6 +8,7 @@ import {
   Stack,
   Graph,
   Swap,
+  ArrowsInLineHorizontal,
 } from "@phosphor-icons/react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -99,6 +100,18 @@ const categories = [
         difficulty: "Easy" as const,
         icon: Swap,
         href: "/visualize/merge-sorted-array",
+      },
+    ],
+  },
+  {
+    name: "二分查找",
+    problems: [
+      {
+        title: "寻找两个正序数组的中位数",
+        description: "在较短数组上进行二分分区，O(log(min(m,n))) 时间内求出两个正序数组合并后的中位数。",
+        difficulty: "Hard" as const,
+        icon: ArrowsInLineHorizontal,
+        href: "/visualize/median-of-two-sorted-arrays",
       },
     ],
   },

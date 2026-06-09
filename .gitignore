@@ -32,7 +32,8 @@
 *.log
 
 # claude code local config
-.claude/
+.claude/*
+!.claude/skills/
 
 # debug
 npm-debug.log*

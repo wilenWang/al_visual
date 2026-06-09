@@ -11,6 +11,34 @@ import {
 } from "@phosphor-icons/react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import ApproachSection, {
+  type ApproachData,
+} from "@/components/ui/ApproachSection";
+
+const approach: ApproachData = {
+  intuition:
+    "若先合并两个数组再取中位数需要 O(m+n)。题目要求 O(log(min(m,n)))，所以不去真的合并，而是在较短数组上做二分：把两个数组各切一刀，使得左半部分恰好凑足 (m+n+1)/2 个元素。当左半最大值 ≤ 右半最小值时，分割合法，中位数就由分割点四个邻居决定。",
+  steps: [
+    "保证 nums1 是较短的数组（不是就交换），令 m = nums1.length, n = nums2.length。",
+    "在 nums1 上二分：low = 0, high = m。每轮取 i = (low + high) / 2，自动得到 j = (m + n + 1)/2 - i。",
+    "记四个边界：maxLeftA = nums1[i-1], minRightA = nums1[i], maxLeftB = nums2[j-1], minRightB = nums2[j]（越界时用 ±∞ 占位）。",
+    "若 maxLeftA ≤ minRightB 且 maxLeftB ≤ minRightA：分割合法，跳到第 5 步。",
+    "若 maxLeftA > minRightB：i 太大，high = i - 1；否则 i 太小，low = i + 1，回到第 2 步。",
+    "总长度为奇数：中位数 = max(maxLeftA, maxLeftB)；为偶数：中位数 = (max(maxLeftA, maxLeftB) + min(minRightA, minRightB)) / 2。",
+  ],
+  complexity: {
+    time: "O(log(min(m, n)))",
+    space: "O(1)",
+    note: "只在较短数组上二分，循环次数等于其长度的对数；不申请额外结构，原地比较即可。",
+  },
+  keyPoints: [
+    "总在较短数组二分，保证 j 始终落在 [0, n] 区间，避免越界。",
+    "用 (m+n+1)/2 而非 (m+n)/2，可以让奇偶情况下左半元素数都能正确凑齐。",
+    "i = 0 时左半 A 视为 -∞，i = m 时右半 A 视为 +∞，B 同理——这是边界处理的关键。",
+    "判断不合法的方向：maxLeftA > minRightB 说明左半 A 多了，要把 i 减小。",
+    "找到合法分割后无需排序左/右两半，最大/最小值已经由分割点直接给出。",
+  ],
+};
 
 /* ─────────────────────────── Types ─────────────────────────── */
 
@@ -282,7 +310,9 @@ export default function MedianOfTwoSortedArraysPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <ApproachSection data={approach} />
+
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-5 gap-6">
             {/* ─────────── Visualization panel (left, 3 cols) ─────────── */}
             <div className="lg:col-span-3 space-y-5">
               {/* Two arrays */}

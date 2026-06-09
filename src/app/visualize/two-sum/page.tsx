@@ -11,6 +11,32 @@ import {
 } from "@phosphor-icons/react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import ApproachSection, {
+  type ApproachData,
+} from "@/components/ui/ApproachSection";
+
+const approach: ApproachData = {
+  intuition:
+    "暴力解法需要枚举所有两数组合，时间为 O(n²)。我们用一张哈希表把已经访问过的数字及其下标记录下来，每遍历到一个新数字 nums[i]，就去查找 target - nums[i] 是否已经在哈希表中——如果在，就找到了答案；如果不在，再把当前数字存进去。这样每个元素只需访问一次。",
+  steps: [
+    "建立空哈希表 map，键为数值，值为索引。",
+    "从左到右遍历数组：对每个 nums[i]，计算 complement = target - nums[i]。",
+    "若 map 中已有 complement，则说明之前的某个下标 j 与当前 i 配对成功，返回 [j, i]。",
+    "否则将 (nums[i] -> i) 写入 map，继续下一轮。",
+    "遍历结束仍未匹配，说明无解（题目通常保证有解）。",
+  ],
+  complexity: {
+    time: "O(n)",
+    space: "O(n)",
+    note: "用哈希表把查找 complement 的代价从 O(n) 降到平均 O(1)，整体一次遍历完成。",
+  },
+  keyPoints: [
+    "把“查找配对”问题转化为“查找补数”，是哈希表的经典套路。",
+    "查询发生在写入之前，避免同一个元素与自己配对（除非 target = 2 * nums[i] 且出现两次）。",
+    "返回的下标顺序是 [较早出现, 当前位置]，即 [map.get(complement), i]。",
+    "数组无序、元素允许重复，但题目限定恰好一组解。",
+  ],
+};
 
 interface Step {
   nums: number[];
@@ -160,7 +186,9 @@ export default function TwoSumPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <ApproachSection data={approach} />
+
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Visualization panel */}
             <div className="lg:col-span-2 space-y-6">
               {/* Array visualization */}

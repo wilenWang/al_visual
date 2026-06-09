@@ -19,10 +19,20 @@
 
 # production
 /build
+/dist
 
 # misc
 .DS_Store
 *.pem
+
+# editor / tooling
+.idea/
+.vscode/
+*.swp
+*.log
+
+# claude code local config
+.claude/
 
 # debug
 npm-debug.log*
